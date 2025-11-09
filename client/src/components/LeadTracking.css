@@ -1,0 +1,634 @@
+.lead-tracking-container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.tracking-title {
+  color: #1a202c;
+  font-size: 1.8rem;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 40px;
+  letter-spacing: -0.3px;
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: #4a5568;
+  font-size: 1.1rem;
+}
+
+.no-leads {
+  text-align: center;
+  padding: 80px 20px;
+  background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%);
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(102, 126, 234, 0.08);
+}
+
+.no-leads-icon {
+  font-size: 5rem;
+  margin-bottom: 25px;
+  animation: float 3s ease-in-out infinite;
+  filter: drop-shadow(0 4px 12px rgba(102, 126, 234, 0.2));
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+.no-leads h2 {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 12px;
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+
+.no-leads p {
+  color: #718096;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.leads-list {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.lead-card {
+  background: linear-gradient(135deg, #ffffff 0%, #fafbff 100%);
+  border-radius: 20px;
+  padding: 30px 20px;
+  box-shadow: 
+    0 0 0 1px rgba(102, 126, 234, 0.08),
+    0 4px 20px rgba(102, 126, 234, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  border: none;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.lead-card::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(102, 126, 234, 0.03) 0%, transparent 70%);
+  animation: rotate 20s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.lead-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 16px;
+  padding: 1px;
+  background: linear-gradient(135deg, 
+    rgba(102, 126, 234, 0) 0%, 
+    rgba(102, 126, 234, 0.1) 50%, 
+    rgba(102, 126, 234, 0) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.lead-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    #667eea 20%, 
+    #764ba2 50%, 
+    #667eea 80%, 
+    transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmerLine 3s ease-in-out infinite;
+  opacity: 0.6;
+}
+
+@keyframes shimmerLine {
+  0%, 100% {
+    background-position: -200% 0;
+    opacity: 0.3;
+  }
+  50% {
+    background-position: 200% 0;
+    opacity: 0.8;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.lead-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 
+    0 0 0 1px rgba(102, 126, 234, 0.12),
+    0 12px 32px rgba(102, 126, 234, 0.15),
+    0 4px 16px rgba(102, 126, 234, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.lead-card:hover::after {
+  animation-duration: 10s;
+}
+
+.lead-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: none;
+  background-image: none;
+}
+
+.lead-name h3 {
+  background: linear-gradient(135deg, #1a202c 0%, #4a5568 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin: 0 0 12px 0;
+  letter-spacing: -0.3px;
+}
+
+.lead-product {
+  display: inline-block;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  transition: all 0.3s ease;
+}
+
+.lead-product:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 18px rgba(102, 126, 234, 0.4);
+}
+
+.lead-date {
+  color: #718096;
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+.progress-tracker {
+  margin-top: 30px;
+  padding: 30px 0 20px 0;
+  position: relative;
+  background: transparent;
+  width: 100%;
+}
+
+.progress-tracker::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: calc(10% - 13px);
+  right: calc(10% - 13px);
+  height: 2px;
+  background: #e2e8f0;
+  transform: translateY(-50%);
+  z-index: 1;
+}
+
+.progress-tracker::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: calc(10% - 13px);
+  width: calc(var(--progress-width, 0%) * (100% - 20% + 26px) / 100);
+  height: 2px;
+  background: #667eea;
+  transform: translateY(-50%);
+  z-index: 2;
+  transition: width 0.6s ease;
+  border-radius: 2px;
+}
+
+.modern-timeline {
+  position: relative;
+  width: 100%;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+}
+
+
+.timeline-node {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  transition: all 0.3s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform: translateY(-50%);
+}
+
+/* ליד נשלח - עיגול ראשון - ימין */
+.timeline-node:first-child {
+  right: calc(10% - 13px) !important;
+  left: auto !important;
+}
+
+/* הצעה נשמרה - עיגול שני - מרכז */
+.timeline-node:nth-child(2) {
+  left: 50% !important;
+  right: auto !important;
+  transform: translate(-50%, -50%) !important;
+}
+
+/* ליד נמכר - עיגול שלישי - שמאל */
+.timeline-node:nth-child(3) {
+  left: calc(10% - 13px) !important;
+  right: auto !important;
+}
+
+.node-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  background: transparent;
+}
+
+.node-circle {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  background: white;
+  border: 3px solid #e2e8f0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.node-inner {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem !important;
+  background: transparent;
+  border: none;
+  color: #a0aec0;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 3;
+}
+
+.timeline-node.completed .node-circle {
+  background: #667eea;
+  border-color: #667eea;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.timeline-node.completed .node-inner {
+  color: white;
+}
+
+.timeline-node.completed .node-inner::after {
+  content: '✓';
+  position: absolute;
+  font-size: 1rem;
+  font-weight: bold;
+  color: white;
+}
+
+.timeline-node.active .node-circle {
+  background: #667eea;
+  border-color: #667eea;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15),
+              0 2px 8px rgba(102, 126, 234, 0.3);
+  animation: activePulse 2s ease-in-out infinite;
+}
+
+.timeline-node.active .node-inner {
+  color: white;
+}
+
+@keyframes activePulse {
+  0%, 100% {
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15),
+                0 2px 8px rgba(102, 126, 234, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(102, 126, 234, 0.2),
+                0 4px 12px rgba(102, 126, 234, 0.4);
+  }
+}
+
+
+
+.timeline-node.upcoming .node-circle {
+  background: white;
+  border-color: #e2e8f0;
+}
+
+.timeline-node.upcoming .node-inner {
+  color: #cbd5e0;
+}
+
+.check-icon {
+  width: 12px !important;
+  height: 12px !important;
+  stroke: white;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.node-emoji {
+  font-size: 0.8rem !important;
+  display: block;
+}
+
+.ripple-ring {
+  display: none;
+}
+
+.node-label {
+  font-size: 0.75rem !important;
+  font-weight: 500 !important;
+  color: #718096;
+  text-align: center;
+  margin-top: 12px;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  position: relative;
+  z-index: 2;
+  max-width: 100px;
+  overflow: visible;
+  text-overflow: ellipsis;
+  line-height: 1.4;
+}
+
+.timeline-node.active .node-label {
+  color: #667eea !important;
+  font-weight: 500 !important;
+  font-size: 0.75rem !important;
+}
+
+.timeline-node.completed .node-label {
+  color: #667eea !important;
+  font-weight: 500 !important;
+  font-size: 0.75rem !important;
+}
+
+.timeline-node.upcoming .node-label {
+  color: #a0aec0 !important;
+  font-size: 0.75rem !important;
+  font-weight: 500 !important;
+}
+
+.active-marker {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  background: #667eea;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px white,
+              0 2px 4px rgba(102, 126, 234, 0.3);
+  z-index: 4;
+  animation: markerPulse 2s ease-in-out infinite;
+}
+
+@keyframes markerPulse {
+  0%, 100% {
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translateX(-50%) scale(1.2);
+    opacity: 0.8;
+  }
+}
+
+.pulse-dot {
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+  animation: dotPulse 2s ease infinite;
+}
+
+@keyframes dotPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+
+@keyframes iconGlow {
+  0%, 100% {
+    box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4), 
+                0 0 0 4px rgba(102, 126, 234, 0.1),
+                inset 0 2px 4px rgba(255, 255, 255, 0.3);
+  }
+  50% {
+    box-shadow: 0 12px 32px rgba(102, 126, 234, 0.6), 
+                0 0 0 6px rgba(102, 126, 234, 0.15),
+                inset 0 2px 4px rgba(255, 255, 255, 0.3);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1.1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+
+@media (max-width: 768px) {
+  .lead-tracking-container {
+    padding: 15px;
+  }
+
+  .tracking-title {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+
+  .lead-card {
+    padding: 20px;
+  }
+
+  .lead-header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .lead-date {
+    text-align: right;
+  }
+
+  .progress-tracker {
+    padding: 20px 0;
+    overflow: hidden;
+  }
+
+  .modern-timeline {
+    width: 100%;
+    height: 100px;
+    padding: 0;
+  }
+
+  .timeline-node:first-child {
+    transform: translateY(-50%) !important;
+  }
+
+  .timeline-node:nth-child(2) {
+    transform: translate(-50%, -50%) !important;
+  }
+
+  .timeline-node:nth-child(3) {
+    transform: translateY(-50%) !important;
+  }
+
+  .node-circle {
+    width: 56px;
+    height: 56px;
+  }
+
+  .node-inner {
+    width: 50px;
+    height: 50px;
+    font-size: 1.3rem;
+  }
+
+  .node-label {
+    font-size: 0.7rem !important;
+    font-weight: 500 !important;
+    padding: 3px 10px;
+    margin-top: 10px;
+  }
+
+  .timeline-node.active .node-label {
+    font-size: 0.7rem !important;
+    font-weight: 500 !important;
+  }
+
+  .timeline-node.completed .node-label {
+    font-size: 0.7rem !important;
+    font-weight: 500 !important;
+  }
+
+  .timeline-node.upcoming .node-label {
+    font-size: 0.7rem !important;
+    font-weight: 500 !important;
+  }
+
+  .active-indicator {
+    top: -6px;
+    padding: 3px 8px;
+    font-size: 0.65rem;
+  }
+
+  .ripple-ring {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tracking-title {
+    font-size: 1.3rem;
+  }
+
+  .lead-card {
+    padding: 15px;
+  }
+
+  .lead-name h3 {
+    font-size: 1.1rem;
+  }
+
+  .step-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+  }
+
+  .step-label {
+    font-size: 0.8rem;
+  }
+}
+
